@@ -13,8 +13,10 @@ pipeline {
     }
 
     environment {
-        APP_NAME = 'java21-maven-webhook-ci'
-    }
+    APP_NAME = 'java21-maven-webhook-ci'
+    JAVA_HOME = '/actual/path/detected/in/step-2'
+    PATH = "${JAVA_HOME}/bin:${env.PATH}"
+}
 
     stages {
 
