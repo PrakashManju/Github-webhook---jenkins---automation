@@ -4,7 +4,7 @@ pipeline {
     agent any
 
     tools {
-        jdk 'Java21'
+        jdk 'Java 21'
         maven 'Maven3'
     }
 
@@ -13,8 +13,10 @@ pipeline {
     }
 
     environment {
-        APP_NAME = 'java21-maven-webhook-ci'
-    }
+    APP_NAME = 'java21-maven-webhook-ci'
+    JAVA_HOME = '/actual/path/detected/in/step-2'
+    PATH = "${JAVA_HOME}/bin:${env.PATH}"
+}
 
     stages {
 
@@ -81,3 +83,6 @@ pipeline {
         }
     }
 }
+
+
+
